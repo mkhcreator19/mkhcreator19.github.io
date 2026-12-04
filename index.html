@@ -23,8 +23,39 @@
     code { background: #222934; padding: 2px 6px; border-radius: 5px; font-size: 0.9em; }
     .muted { color: #94a3b8; font-size: 0.95rem; }
     hr { border: 0; border-top: 1px solid #2a313c; margin: 28px 0; }
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 16px;
+      margin: 16px 0 8px;
+    }
+    .shot-card {
+      background: #1a2029;
+      border: 1px solid #2a313c;
+      border-radius: 12px;
+      padding: 10px;
+      margin: 0;
+      text-align: center;
+    }
+    .shot-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      border: 1px solid #2c3442;
+    }
+    .shot-card figcaption {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+    .shot-card figcaption strong {
+      display: block;
+      color: #ffb300;
+      margin-bottom: 2px;
+    }
   </style>
-   <meta name="google-site-verification" content="37GC36YAcipqwy21JUfmQ7BpMfccNYXrY0fU4Ks1NfU" />
 </head>
 <body>
   <div class="container">
@@ -46,12 +77,38 @@
 
     <h2>1. App Purpose &amp; Core Features</h2>
     <ul>
-      <li><strong>Automated Interval Capture:</strong> Automatically takes still JPEG photos at user-configured intervals (1s, 3s, 5s, 10s, 15s, 30s, 60s, or custom seconds).</li>
-      <li><strong>Hardware Camera Controls:</strong> Supports multi-lens angle selection (Ultra-Wide, Wide, Telephoto, Front), tap-to-focus &amp; AF/AE lock, exposure compensation (EV), flash control, resolution, and aspect ratio settings.</li>
-      <li><strong>Battery-Saving DIM Screen Mode:</strong> Dims the display to an AMOLED-friendly blackout overlay during long time-lapse sessions while keeping the camera active.</li>
-      <li><strong>Local Storage &amp; Playback Review:</strong> Saves photos locally in <code>Pictures/TimeLapseCamera</code> (or a user-selected folder) and provides an in-app gallery with flipbook time-lapse preview playback.</li>
-      <li><strong>Optional Watermark:</strong> Lets users stamp date/time, optional GPS location, and custom text onto their captured photographs.</li>
+      <li><strong>Automated Interval Capture:</strong> Automatically captures still JPEG frames at user-configured intervals (1s, 3s, 5s, 10s, 15s, 30s, 60s, or custom seconds) with optional max-shot limits and a Foreground Service notification.</li>
+      <li><strong>Hardware Camera &amp; Ergonomic Controls:</strong> Detects hardware-supported camera angles (Ultra-Wide, Main 1×, Telephoto, Front), supports tap-to-focus &amp; AF/AE lock, EV exposure compensation, flash modes, resolution (Max / 4K / 1080p / 720p), and 4:3 / 16:9 ratios. The bottom shutter dock stays fixed while inner icons and photo orientation rotate smoothly.</li>
+      <li><strong>Battery-Saving AMOLED DIM Mode:</strong> Instant DIM button or auto-dim timeout (10s–2m) dims brightness to minimum on a pure black screen while keeping capture running.</li>
+      <li><strong>Optional Watermark:</strong> Stamps date/time, optional GPS/location, and custom text onto captured photos.</li>
+      <li><strong>Smart Storage Optimization:</strong> Automatically removes the oldest app-captured photos (prioritizing cloud-synced shots) when free internal storage falls below your chosen threshold (250 MB – 2 GB).</li>
+      <li><strong>Review &amp; Hardware MP4 Video Export:</strong> Browse captures by session, preview flipbook playback (5–30 fps), and export photo sequences into complete H.264 MP4 videos (10–60 fps, HD 720p / Full HD 1080p) saved to <code>Movies/TimeLapseCamera</code>.</li>
     </ul>
+
+    <h2>App Screenshots / Ảnh chụp màn hình</h2>
+    <p class="muted">Real screenshots captured on an Android device running <strong>Timelapse by MKH</strong>:</p>
+    <div class="screenshots-grid">
+      <figure class="shot-card">
+        <img src="screen-1-camera.png" alt="Camera &amp; Interval Controls" loading="lazy" />
+        <figcaption><strong>Camera &amp; Intervals</strong>Zoom levels, timer presets (1s–60s), and Google Photos status.</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <img src="screen-2-settings.png" alt="Time-Lapse &amp; Camera Settings" loading="lazy" />
+        <figcaption><strong>Settings</strong>Custom interval, capture limit, camera lens, and resolution options.</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <img src="screen-3-gallery.png" alt="Session Gallery &amp; Sync Status" loading="lazy" />
+        <figcaption><strong>Session Gallery</strong>Browse shots, check Google Photos sync badges, preview, or export MP4.</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <img src="screen-4-export-mp4.png" alt="Hardware MP4 Video Export" loading="lazy" />
+        <figcaption><strong>MP4 Video Export</strong>Assemble photo sequences into H.264 MP4 videos on-device.</figcaption>
+      </figure>
+      <figure class="shot-card">
+        <img src="screen-5-dim.png" alt="Power-Saving DIM Mode" loading="lazy" />
+        <figcaption><strong>DIM Battery Saver</strong>Black overlay reduces OLED power draw during long shoots.</figcaption>
+      </figure>
+    </div>
 
     <h2>2. How Google APIs Are Used</h2>
     <p>
@@ -83,7 +140,9 @@
 
     <h2>Giới thiệu ứng dụng (Tiếng Việt)</h2>
     <p>
-      <strong>Timelapse by MKH</strong> (<code>com.khanhho.timelapse</code>) là ứng dụng tiện ích chụp ảnh Time-Lapse trên Android bằng camera vật lý của thiết bị (chụp phong cảnh, hoàng hôn, bầu trời, quá trình thay đổi theo thời gian).
+      <strong>Timelapse by MKH</strong> (<code>com.khanhho.timelapse</code>) là ứng dụng chụp ảnh Time-Lapse chuyên dụng cho Android bằng camera vật lý của thiết bị, hỗ trợ đầy đủ: chọn nhiều góc ống kính phần cứng, chạm lấy nét &amp; khóa nét (AF/AE Lock), cố định nút chụp cạnh dưới kèm xoay biểu tượng theo góc cầm, chế độ DIM tiết kiệm pin, chèn dấu chìm (ngày giờ, vị trí, nội dung tùy chỉnh), tự động dọn ảnh cũ nhất khi sắp đầy bộ nhớ, xuất chuỗi ảnh thành video MP4 (10–60 fps, 720p/1080p) và sao lưu tùy chọn lên Google Drive / Google Photos.
+    </p>
+    <p>
       Ứng dụng <strong>không chứa bất kỳ tính năng AI tạo sinh hay chỉnh sửa hình ảnh nhạy cảm nào</strong> và <strong>tuyệt đối không sử dụng Google API cho nội dung AI NCII (hình ảnh thân mật không được sự đồng ý do AI tạo ra)</strong>.
       Tính năng kết nối Google Drive / Google Photos chỉ dùng để sao lưu các ảnh chụp thực tế của chính người dùng khi người dùng chủ động bật trong Cài đặt.
     </p>
